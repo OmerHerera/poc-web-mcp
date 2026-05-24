@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Website - WebMCP Enabled</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #fff;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        color: #333;
+      }
+      h1 {
+        margin: 0 0 10px 0;
+        font-size: 1.8em;
+      }
+      h2 {
+        color: #667eea;
+        margin-top: 0;
+        font-size: 1.3em;
+      }
+      .badge {
+        display: inline-block;
+        background: #10b981;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+      .tool-list {
+        display: grid;
+        gap: 12px;
+      }
+      .tool-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .tool-name {
+        font-weight: 600;
+        color: #667eea;
+        font-family: 'Monaco', 'Consolas', monospace;
+      }
+      .tool-desc {
+        color: #64748b;
+        font-size: 0.9em;
+        margin-top: 6px;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        background: #10b981;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+      .demo-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 1em;
+        margin-bottom: 10px;
+      }
+      button {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #5a67d8;
+      }
+      #result {
+        background: #1e293b;
+        color: #10b981;
+        padding: 15px;
+        border-radius: 6px;
+        font-family: monospace;
+        margin-top: 15px;
+        white-space: pre-wrap;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🌐 Demo Website</h1>
+      <div class="status">
+        <div class="status-dot"></div>
+        <span>WebMCP Enabled</span>
+      </div>
+      <p>
+        This website exposes tools through the WebMCP protocol that AI agents
+        can discover and invoke.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>📦 Registered Tools</h2>
+      <div class="badge">4 tools available</div>
+      <div class="tool-list">
+        <div class="tool-item">
+          <div class="tool-name">calculator</div>
+          <div class="tool-desc">
+            Perform mathematical calculations. Supports basic operations (+, -,
+            *, /, ^, %).
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-name">text_transform</div>
+          <div class="tool-desc">
+            Transform text with operations like uppercase, lowercase, reverse,
+            or word count.
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-name">get_page_info</div>
+          <div class="tool-desc">
+            Get information about the current page including URL, title, and
+            content summary.
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-name">create_todo</div>
+          <div class="tool-desc">
+            Create a todo item that appears on the page.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Live Todo List</h2>
+      <p>Todos created by the agent will appear here:</p>
+      <div
+        id="todo-list"
+        style="
+          min-height: 50px;
+          background: #f8fafc;
+          border-radius: 6px;
+          padding: 15px;
+        "
+      >
+        <em style="color: #94a3b8"
+          >No todos yet. Ask an agent to create one!</em
+        >
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧪 Manual Tool Test</h2>
+      <p>Test the tools directly (simulates what an agent would do):</p>
+      <div class="demo-section">
+        <label><strong>Calculator:</strong></label>
+        <input
+          type="text"
+          id="calc-input"
+          placeholder="e.g., 2 + 2 * 3"
+          value="(10 + 5) * 2"
+        />
+        <button onclick="testCalculator()">Calculate</button>
+      </div>
+      <div class="demo-section">
+        <label><strong>Text Transform:</strong></label>
+        <textarea
+          id="text-input"
+          rows="2"
+          placeholder="Enter text to transform"
+        >
+Hello WebMCP World</textarea
+        >
+        <select
+          id="transform-op"
+          style="
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+          "
+        >
+          <option value="uppercase">Uppercase</option>
+          <option value="lowercase">Lowercase</option>
+          <option value="reverse">Reverse</option>
+          <option value="wordcount">Word Count</option>
+        </select>
+        <button onclick="testTextTransform()">Transform</button>
+      </div>
+      <div id="result"></div>
+    </div>
+
+    <!-- Load the polyfill and tools -->
+    <script type="module" src="./tools.js"></script>
+x
+    <script>
+      // Manual test functions
+      async function testCalculator() {
+        const expr = document.getElementById('calc-input').value;
+        try {
+          const tool = navigator.modelContext.tools.get('calculator');
+          const result = await tool.handler({ expression: expr });
+          showResult(result);
+        } catch (e) {
+          showResult({ error: e.message });
+        }
+      }
+
+      async function testTextTransform() {
+        const text = document.getElementById('text-input').value;
+        const operation = document.getElementById('transform-op').value;
+        try {
+          const tool = navigator.modelContext.tools.get('text_transform');
+          const result = await tool.handler({ text, operation });
+          showResult(result);
+        } catch (e) {
+          showResult({ error: e.message });
+        }
+      }
+
+      function showResult(result) {
+        const el = document.getElementById('result');
+        el.style.display = 'block';
+        el.textContent =
+          typeof result === 'object' ? JSON.stringify(result, null, 2) : result;
+      }
+    </script>
+  </body>
+</html>
